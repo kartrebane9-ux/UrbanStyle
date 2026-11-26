@@ -97,3 +97,40 @@ miks paljudel ostvatel klientidel puudub lojaalsustase.
 
 Kõik neli päringut asuvad failis
 [analuus.sql](analuus.sql).
+
+
+
+## A05 – Keskmisest rohkem kulutavad kliendid (lisaülesanne)
+
+### Eesmärk
+
+Leida alamjärjepäringu (Subquery) abil kliendid, kelle
+kogukulutused ületavad ostnud klientide keskmist,
+ning arvutada nende osakaal.
+
+### Tulemused
+
+| Näitaja | Tulemus |
+|---|---:|
+| Ostnud kliente kokku | 2551 |
+| Keskmine kogukulutus | 1028,12 € |
+| Üle keskmise kulutavaid kliente | 900 |
+| Osakaal ostnud klientidest | 35,28% |
+| Keskmiselt või vähem kulutavaid kliente | 1651 |
+
+### Järeldus ja soovitus Annale
+
+UrbanStyle'i 2551 ostnud kliendist 900 ehk 35,28%
+kulutavad keskmisest rohkem. Keskmine kogukulutus
+ühe ostnud kliendi kohta on 1028,12 eurot.
+
+Soovitan Annal pakkuda kõrge ostuväärtusega klientidele
+personaalseid pakkumisi ja lojaalsusprogrammi eeliseid.
+Ülejäänud klientidele võiks suunata kordusoste
+soodustavaid kampaaniaid.
+
+### Ekraanipildid
+
+![A05 – Keskmisest rohkem kulutavad kliendid](NÄDAL3_A05.png)
+
+![A05.2 – Klientide osakaal](NÄDAL3_A05-2.png)
