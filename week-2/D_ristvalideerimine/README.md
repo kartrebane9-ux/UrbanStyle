@@ -1,83 +1,54 @@
-UrbanStyle – 2. nädal: D-roll – Ristvalideerimine
 
-Roll: D – Ristvalideerimine
-Koostaja: Kärt
-Andmebaas: Supabase / PostgreSQL
+# UrbanStyle – 2. nädal: D-roll – Ristvalideerimine
 
-Eesmärk
+**Koostaja:** Kärt  
+**Andmebaas:** Supabase / PostgreSQL
 
-Kontrollida, kas müügitehingud on seotud olemasolevate klientide ja toodetega ning kui palju leidub kliente ja tooteid, millel puuduvad seotud müügikirjed.
+## Eesmärk
 
-SQL-kontrollide tulemused
+Kontrollida müügitehingute seoseid klientide ja toodetega ning leida kliendid ja tooted, millel puuduvad müügikirjed.
 
-Kontroll
+## SQL-kontrollide tulemused
 
-Tulemus
+| Kontroll | Tulemus |
+|---|---|
+| D01 – Olematud kliendiviited | 0 |
+| D02 – Olematud tooteviited | 0 |
+| D03 – Müügikirjeteta kliendid | 462 (15,3%) |
+| D04 – Müügikirjeteta tooted | 12 (3,3%) |
+| D05 – Müügita toodete nimekiri | 12 kirjet |
+| D07 – Seos korduvate tootenimedega | 12 vastet |
 
-D01 – Olematutele klientidele viitavad müügikirjed
+## Peamine leid
 
-0
+Müügitehingutes ei leitud viiteid olematutele klientidele ega toodetele. Kontrollid ei hõlmanud puuduvaid ehk NULL-väärtusega viiteid.
 
-D02 – Olematutele toodetele viitavad müügikirjed
+Kõigil 12 müügikirjeta tootekirjel on samanimeline teine tootekirje, mille ID-ga on seotud müügitehingud.
 
-0
+See viitab võimalikule tootekataloogi dubleerimise probleemile.
 
-D03 – Müügikirjeteta kliendid
+## Soovitus ettevõttele
 
-462 klienti ehk 15,3% 3020 kliendist
+Selgitada 462 kliendi puuduvate müügiseoste põhjuseid ning kontrollida dubleeritud tootekirjeid.
 
-D04 – Müügikirjeteta tooted
+Enne kirjete ühendamist tuleb kinnitada toodete vastavus ja säilitada õiged müügiseosed.
 
-12 toodet ehk 3,3% 362 tootest
+## Osakondade sild
 
-D05 – Müügikirjeteta toodete nimekiri
+Kontrollisin G2 „Kliendid-Turundus“ meeskonna e-posti aadresside SQL-päringut.
 
-12 tootekirjet
+| Näitaja | G2 meeskond | Minu andmebaas |
+|---|---:|---:|
+| Täidetud e-posti kirjed | 2770 | 2640 |
+| Unikaalsed e-posti aadressid | 2640 | 2640 |
 
-D07 – Müügikirjeteta toodete seos duplikaatidega
+Unikaalsete aadresside arv kattus. Täidetud kirjete arv erines 130 võrra.
 
-12 vastet
+Minu andmebaasis oli 3020 kliendikirjet, algandmetes 3150. Erinevus võib tuleneda andmete erinevast puhastamisjärgust.
 
-Peamine leid
+## SQL-päringud
 
-Müügitehingutes ei leitud viiteid olematutele klientidele ega toodetele. Kontrollid käsitlesid olemasolevaid ehk mittetühje kliendi- ja toote ID-sid.
+Kõik kontrollpäringud asuvad failis [ristvalideerimine.sql](ristvalideerimine.sql).
 
-Kõigil 12 müügikirjeta tootekirjel on samanimeline teine tootekirje, mille ID-ga on seotud müügitehingud. See viitab võimalikule tootekataloogi dubleerimise probleemile.
+Päringud ei muuda algandmeid.
 
-Samanimeline toode ei pruugi siiski automaatselt tähendada identset toodet.
-
-Soovitus ettevõttele
-
-Selgitada 462 kliendi puuduvate müügiseoste põhjuseid ning kontrollida dubleeritud tootekirjeid. Enne kirjete ühendamist tuleb võrrelda tooteandmeid ja säilitada õiged müügiseosed.
-
-Osakondade sild
-
-Kontrollisin G2 „Kliendid-Turundus“ meeskonna jagatud SQL-päringut e-posti aadresside kohta.
-
-Näitaja
-
-G2 meeskond
-
-Minu andmebaas
-
-Täidetud e-posti kirjed
-
-2770
-
-2640
-
-Unikaalsed e-posti aadressid
-
-2640
-
-2640
-
-Unikaalsete e-posti aadresside arv kattus. Täidetud kirjete arv erines 130 võrra.
-
-Minu andmebaasis oli 3020 kliendikirjet, algandmetes 3150. Erinevus võib tuleneda andmete erinevast puhastamisjärgust, kuid selle täpne põhjus vajab täiendavat kinnitamist.
-
-Kasutatud SQL
-
-Kõik kontrollpäringud on failis ristvalideerimine.sql.
-
-SQL-päringud ei muuda andmebaasi algandmeid.
