@@ -95,8 +95,7 @@ miks paljudel ostvatel klientidel puudub lojaalsustase.
 
 ## SQL-päringud
 
-Kõik neli päringut asuvad failis
-[analuus.sql](analuus.sql).
+Kõik SQL-päringud asuvad failis [analuus.sql](analuus.sql).
 
 
 
