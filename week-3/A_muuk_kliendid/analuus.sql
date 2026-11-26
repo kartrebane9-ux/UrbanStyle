@@ -124,3 +124,104 @@ GROUP BY
         'Puudub'
     )
 ORDER BY muuk_kokku DESC;
+
+
+
+-- ==========================================
+-- A05: Keskmisest rohkem kulutavad kliendid
+-- Edasijõudnute lisaülesanne (Subquery)
+-- ==========================================
+
+WITH sales_unique AS (
+    SELECT
+        *,
+        ROW_NUMBER() OVER (
+            PARTITION BY sale_id
+            ORDER BY id
+        ) AS rn
+    FROM sales
+),
+
+kliendi_ostud AS (
+    SELECT
+        c.customer_id,
+        c.first_name,
+        c.last_name,
+        c.city,
+        COUNT(*) AS ostude_arv,
+        SUM(s.total_price)::numeric AS ostud_kokku
+    FROM sales_unique s
+    INNER JOIN customers c
+        ON s.customer_id = c.customer_id
+    WHERE s.rn = 1
+    GROUP BY
+        c.customer_id,
+        c.first_name,
+        c.last_name,
+        c.city
+)
+
+SELECT
+    customer_id,
+    first_name,
+    last_name,
+    city,
+    ostude_arv,
+    ROUND(ostud_kokku, 2) AS ostud_kokku
+FROM kliendi_ostud
+WHERE ostud_kokku > (
+    SELECT AVG(ostud_kokku)
+    FROM kliendi_ostud
+)
+ORDER BY ostud_kokku DESC;
+
+
+-- ==========================================
+-- A05.2: Keskmisest rohkem kulutavate
+-- klientide arv ja osakaal
+-- ==========================================
+
+WITH sales_unique AS (
+    SELECT
+        *,
+        ROW_NUMBER() OVER (
+            PARTITION BY sale_id
+            ORDER BY id
+        ) AS rn
+    FROM sales
+),
+
+kliendi_ostud AS (
+    SELECT
+        c.customer_id,
+        SUM(s.total_price)::numeric AS ostud_kokku
+    FROM sales_unique s
+    INNER JOIN customers c
+        ON s.customer_id = c.customer_id
+    WHERE s.rn = 1
+    GROUP BY c.customer_id
+)
+
+SELECT
+    COUNT(*) AS ostnud_kliente,
+
+    ROUND(AVG(ostud_kokku), 2)
+        AS keskmine_kulutus,
+
+    COUNT(*) FILTER (
+        WHERE ostud_kokku > (
+            SELECT AVG(ostud_kokku)
+            FROM kliendi_ostud
+        )
+    ) AS ule_keskmise_kliente,
+
+    ROUND(
+        100.0 * COUNT(*) FILTER (
+            WHERE ostud_kokku > (
+                SELECT AVG(ostud_kokku)
+                FROM kliendi_ostud
+            )
+        ) / NULLIF(COUNT(*), 0), 2
+    ) AS osakaal_protsent
+
+FROM kliendi_ostud;
