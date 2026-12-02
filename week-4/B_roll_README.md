@@ -261,24 +261,6 @@ vaja järgmisi lisaandmeid:
 - ROUND()
 - NULLIF()
 
-## AI kasutamine
-
-Kasutasin ChatGPT-d SQL-päringute koostamisel,
-segmendipiiride valiku põhjendamisel,
-SQL-funktsioonide selgitamisel, tulemuste
-tõlgendamisel ning graafikute ja esitluse
-koostamisel.
-
-Käivitasin SQL-päringud Supabase'is ning
-kontrollisin tegelikke tulemusi.
-
-Võrdlesin klientide arvu, müügikirjete arvu
-ja kogukäivet eelmise nädala analüüsiga ning
-kontrollisin segmentide koondsummade vastavust.
-
-AI abil koostatud ärilisi soovitusi käsitlesin
-analüüsi põhjal tehtud ettepanekutena,
-mitte tõendatud kampaaniatulemustena.
 
 ## Kokkuvõte
 
